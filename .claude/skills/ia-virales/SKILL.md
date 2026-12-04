@@ -106,7 +106,7 @@ Los scripts de un solo uso (p. ej. el de un GIF concreto) van en `.claude/skills
 Usa la herramienta **Bash** para ejecutar comandos, con rutas relativas a la raíz del vault.
 
 ### 3.8 Aviso
-No avises tú: cuando la ejecución viene de la tarea programada, `lanzar.ps1` muestra la notificación al terminar. Si la ejecución es manual, termina diciendo la ruta del boletín generado.
+No avises tú: cuando la ejecución viene de la tarea programada, `lanzar.ps1` abre el boletín directamente en Obsidian y muestra también una notificación. Si la ejecución es manual, termina diciendo la ruta del boletín generado.
 
 ## 4. Estilo
 

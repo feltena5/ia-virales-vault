@@ -1,6 +1,6 @@
 # Notificacion de Windows para IA Virales. Compatible con Windows PowerShell 5.1.
-#   -Boletin <ruta.md>        aviso de "boletin listo", abre la nota en Obsidian
-#   -Mensaje <texto> -Log <ruta>  aviso de error, abre el log
+#   -Boletin <ruta.md>        abre el boletin en Obsidian + notificacion
+#   -Mensaje <texto> -Log <ruta>  abre el log del error + notificacion
 param([string]$Boletin, [string]$Mensaje, [string]$Log)
 
 $skill = Split-Path -Parent $PSScriptRoot
@@ -43,6 +43,9 @@ try {
         [Windows.UI.Notifications.ToastNotification]::new($doc))
 }
 catch {
-    # Si las notificaciones estan bloqueadas, se abre directamente
-    if ($uri) { Start-Process $uri }
+    # Notificaciones bloqueadas: no pasa nada, abajo se abre directamente
 }
+
+# Abrir SIEMPRE directamente: el boletin en Obsidian (o el log si hubo error),
+# para que este en pantalla aunque no estes delante cuando termine.
+if ($uri) { Start-Process $uri }
