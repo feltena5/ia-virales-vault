@@ -1,0 +1,10 @@
+{
+  "_comentario": "Copia este fichero como config.json en cada máquina (config.json no se sube a Git).",
+  "proxy": "http://HOST:PUERTO (vacío si no hay proxy)",
+  "hora_limite": "10:00",
+  "obsidian_vault": "IA Virales",
+  "reddit": {
+    "credenciales": ".secretos/reddit_oauth.json",
+    "segundos_entre_peticiones": 20
+  }
+}

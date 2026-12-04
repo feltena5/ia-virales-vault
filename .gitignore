@@ -10,3 +10,7 @@ desktop.ini
 # Nunca imagenes pesadas sueltas fuera de assets/ (GIF <=500 KB)
 *.mp4
 *.mov
+# Secretos y configuracion por maquina: NUNCA a Git
+.secretos/
+.claude/skills/ia-virales/config.json
+.claude/settings.local.json

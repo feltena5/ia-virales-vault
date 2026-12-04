@@ -1,0 +1,206 @@
+---
+name: ia-virales
+description: Genera el boletín diario "IA Virales" (novedades de IA con foco en visión por computador y despliegue eficiente de redes neuronales) como nota de Obsidian en este vault, actualiza conceptos, curiosidades y fuentes, hace commit y push y avisa con una notificación de Windows. Úsala cuando se ejecute /ia-virales, la lance la tarea programada de la mañana o el usuario pida el boletín, un GIF explicativo o rehacer el boletín de hoy.
+---
+
+# IA Virales: boletín diario de IA
+
+## 1. Objetivo y lector
+
+El lector es un ingeniero de **visión por computador** al que también le interesa mucho la **optimización de redes neuronales para un despliegue eficiente y robusto** (cuantización, pruning, distillation, TensorRT, ONNX, OpenVINO, edge, latencia, memoria). Quiere estar al día de la IA en general, con más peso en esos dos temas.
+
+El boletín se lee en **unos 10 minutos** (≈ 2.000–2.500 palabras), es ligero y con mucho formato, y cada día aprende algo nuevo. Con el tiempo, el vault se convierte en su base de conocimiento personal.
+
+**Filosofía:** cuanto más, mejor, tanto en fuentes como en secciones. El usuario irá acotando con el tiempo; tú no recortes por tu cuenta.
+
+## 2. Reglas duras (no se negocian)
+
+1. **Solo existe este vault.** No leas ni escribas nada fuera de la carpeta del vault (salvo la caché temporal del sistema para scripts). Sus otros vaults y apuntes no existen para esta skill.
+2. **Nunca pidas nada al usuario.** La skill se ejecuta sin interfaz por la mañana. Si algo falla, sigue con lo que tengas y anótalo en el pie del boletín.
+3. **Reddit va por RSS con curl/urllib y una petición cada 20 s: no probar navegadores ni pedirle nada al usuario.** Orden: API OAuth si hay credenciales válidas en `.secretos/reddit_oauth.json` → RSS → si nada responde, saltar Reddit y anotarlo en el pie. Nunca uses WebFetch ni navegadores para Reddit.
+4. **Nunca inventes.** Ninguna cifra, enlace, autor, fecha ni benchmark puede ser inventado. Cada enlace del boletín tiene que haber salido de una búsqueda o de una página que hayas leído de verdad. Si no encuentras la cifra exacta, dilo ("no publican latencias").
+5. **Precisión ante todo.** Siempre cifras concretas con unidad y contexto: "×2,3 más rápido en Jetson Orin NX con TensorRT 10, batch 1", no "mucho más rápido". El humor acompaña al dato; nunca lo sustituye.
+6. **Prohibido en el vault:** valorar lo gracioso que es algo (campo "gracia" o similar), y los campos `veces_citada`, `fiabilidad` y `estado`.
+7. **Imágenes:** no descargues imágenes de internet; enlázalas con `![](url)`. Los únicos binarios permitidos son GIFs propios en `assets/` de **500 KB como máximo**.
+8. **Secretos:** nunca muestres ni registres el contenido de `.secretos/`.
+9. Todo en **español**. Los enlaces pueden estar en cualquier idioma.
+
+## 3. Flujo de ejecución
+
+### 3.0 Control
+- `hoy` = fecha local (AAAA-MM-DD). Boletín: `Boletines/{hoy}.md`.
+- Si ya existe y el usuario **no** ha pedido rehacerlo, termina sin hacer nada. El control de horario (solo antes de las 10:00) lo hace la tarea programada, no esta skill: una ejecución manual funciona a cualquier hora.
+- Lee `config.json` de la carpeta de esta skill (ver `config.example.json`).
+
+### 3.1 Leer la memoria del vault
+Antes de buscar, carga lo que ya se sabe para no repetir y para subir de nivel:
+- `Conceptos/`: nombre y primera línea de cada nota. Son los conceptos ya explicados.
+- Los **7 últimos boletines**: solo los títulos de las noticias, para no repetir temas.
+- `Fuentes/` de los últimos **30 días**: el `enlace` de cada nota. Una URL ya citada no se vuelve a citar como noticia, salvo que haya novedades reales y se diga.
+- `Curiosidades/`: todas las `explicacion`, para no repetir datos curiosos.
+
+### 3.2 Recoger: búsqueda abierta
+No hay lista cerrada de fuentes. Combina tres capas:
+
+**a) Búsqueda web abierta (la principal).** Haz **al menos 30 búsquedas** con WebSearch, repartidas entre los bloques siguientes y variando las consultas cada día (en inglés y en español). Prioriza lo de las **últimas 48–72 h**; en lo viral, como mucho 7 días.
+
+| Bloque | Ideas de consulta (rótalas y amplíalas) |
+|---|---|
+| Visión por computador | object detection new model, YOLO release, segmentation SOTA, SAM, vision transformer, 3D vision, video understanding, VLM, OCR, pose estimation, tracking, anomaly detection industrial |
+| Despliegue eficiente | INT8/INT4/FP8 quantization, pruning, knowledge distillation, TensorRT release, ONNX Runtime, OpenVINO, edge AI benchmark, Jetson, NPU, model compression, latency, inference optimization |
+| IA general / viral | AI news today, viral AI demo, new LLM release, open-source model, AI agents, multimodal, AI regulation |
+| Herramientas | trending GitHub AI repo, new Python library computer vision, Hugging Face trending |
+| Papers | arXiv cs.CV / cs.LG new, CVPR/ICCV/ECCV/NeurIPS paper, Hugging Face daily papers |
+| Curiosidades | AI fun fact, AI history anecdote, weird AI experiment |
+
+**b) Feeds directos (semillas, no límite)** con curl/urllib usando el proxy de `config.json`:
+- arXiv RSS: `https://rss.arxiv.org/rss/cs.CV`, `https://rss.arxiv.org/rss/cs.LG`
+- Hugging Face Daily Papers: `https://huggingface.co/api/daily_papers`
+- Hacker News (Algolia): `https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI`
+- Releases de GitHub (Atom `https://github.com/{org}/{repo}/releases.atom`) de: NVIDIA/TensorRT, microsoft/onnxruntime, openvinotoolkit/openvino, ultralytics/ultralytics, pytorch/pytorch, huggingface/transformers, facebookresearch/sam2
+
+**c) Descubrimiento.** Si un resultado enlaza a una fuente nueva interesante, síguela. Cualquier dominio vale; no hay lista negra.
+
+**Reddit** (regla 2.3): subreddits de partida para multireddit (`r/a+b+c/.rss`), ampliables: MachineLearning, computervision, LocalLLaMA, StableDiffusion, deeplearning, artificial, OpenAI, singularity, robotics, nvidia, learnmachinelearning, MLQuestions, datascience, LanguageTechnology, reinforcementlearning, ArtificialInteligence, ollama, comfyui, MachineLearningNews. Además, búsqueda global (`/search.rss?q=...&sort=top&t=day`) con 3–5 consultas de los bloques anteriores.
+
+### 3.3 Seleccionar
+Puntúa cada candidato según:
+1. **Relevancia:** visión por computador y despliegue eficiente pesan el **doble**.
+2. **Novedad:** publicado en las últimas 72 h y no citado en los últimos 30 días.
+3. **Impacto o viralidad:** se comenta en varios sitios, tiene estrellas, upvotes, prensa.
+4. **Verificable:** hay al menos **2 fuentes independientes**. Si solo hay una, puede entrar, pero marcada `⚠️ fuente única`.
+
+Antes de escribir cifras, **lee la fuente original** con WebFetch (paper, repo, blog oficial) y comprueba los números ahí, no en el titular de un tercero.
+
+### 3.4 Escribir el boletín
+Sigue la plantilla del apartado 5 y el estilo del apartado 4.
+
+### 3.5 Actualizar el vault
+1. **Conceptos:** para cada concepto técnico importante del boletín:
+   - Si **no existe** `Conceptos/{Concepto}.md`: explícalo en el boletín y crea la nota (formato en el apartado 6).
+   - Si **ya existe**: no lo vuelvas a explicar. Enlázalo, por ejemplo "como vimos en [[INT8]]", y aporta algo **más profundo** que lo que ya dice la nota. Añade ese algo nuevo a la nota.
+   - En ambos casos, añade una línea en `## Apariciones` de la nota.
+2. **Curiosidades:** una nota por dato curioso en `Curiosidades/` (formato en el apartado 6).
+3. **Fuentes:** una nota **por cada artículo citado** en `Fuentes/` (formato en el apartado 6).
+4. **Inicio.md:** actualiza "Últimos boletines" (los 10 últimos, del más nuevo al más antiguo) y "Conceptos más citados" (top 10 según el número de líneas en Apariciones).
+
+### 3.6 Elementos visuales
+- **Mermaid:** úsalo cuando un diagrama explique mejor que el texto (pipelines, arquitecturas, flujos de despliegue). Es texto, así que no hay límite.
+- **GIF:** **solo** cuando un proceso se entienda mucho mejor animado (convolución, NMS, cuantización, atención, pruning…) o cuando el usuario lo pida. No hay calendario fijo.
+  - Genéralo con un script de Python (Pillow + numpy) en la caché temporal: estilo esquemático y limpio, ≤ 600 px de ancho, ≤ 64 colores, ~12–15 fps, en bucle.
+  - Guárdalo como `assets/{hoy}-{nombre}.gif`. Si pasa de 500 KB, reduce colores, fotogramas o tamaño hasta que entre.
+  - Incrústalo en el boletín con `![[{hoy}-{nombre}.gif]]` y también en la nota del concepto.
+
+### 3.7 Git
+Desde la raíz del vault: `git add -A`, `git commit -m "Boletín {hoy}"` y `git push`. Si el push falla, no reintentes en bucle: anótalo en el pie.
+
+### 3.8 Aviso
+Ejecuta `scripts/avisar.ps1` con la ruta del boletín. Muestra una notificación de Windows que abre `obsidian://open?vault=IA%20Virales&file=Boletines%2F{hoy}`.
+*(Pendiente: el script se crea en el siguiente paso.)*
+
+## 4. Estilo
+
+- **Tono:** newsletter técnica, precisa y con cifras, pero **cercana**: tuteo, frases cortas y algún toque de humor, sin chistes forzados ni ironía que reste precisión.
+- **Nivel:** técnico pero divulgativo. Ninguna sigla sin explicar la primera vez (o enlazar a su `[[Concepto]]` si ya existe).
+- **Nivel progresivo:** lo ya explicado no se repite; se enlaza y se profundiza.
+- **Ejemplos:** mixtos. Un **comando o snippet** cuando se pueda probar; una **analogía** cuando sea más conceptual. Que cada noticia importante tenga uno.
+- **Formato:** mucho formato y fácil de escanear: negritas en las cifras clave, tablas para comparar, callouts de Obsidian (`> [!tip]`, `> [!warning]`, `> [!example]`), emojis en los encabezados.
+- **Enlaces:** cada noticia lleva al menos la **fuente original** y un **enlace de contraste** (otra fuente, discusión o repo).
+
+### Formato de cada noticia
+
+```markdown
+### {Titular con la cifra clave}
+**TL;DR:** una frase con el dato principal.
+
+**¿Y esto qué significa?** 3–6 frases divulgativas, con cifras exactas y contexto (frente a qué, en qué hardware, con qué dataset).
+
+> [!example] Ejemplo
+> Comando, snippet o analogía.
+
+🔗 [Original](url) · [Contraste](url) · [Código](url)
+```
+
+En "Radar IA general" las noticias van en formato breve: una viñeta por noticia con titular, una frase y el enlace.
+
+## 5. Plantilla del boletín
+
+Los encabezados `##` tienen que ser **exactamente** estos, porque las notas de Fuentes y Curiosidades enlazan a ellos.
+
+```markdown
+---
+tipo_nota: boletin
+fecha: {hoy}
+---
+# 📰 IA Virales: {día de la semana} {d} {mes} {año}
+> ⏱️ ~10 min · 🔥 {n} noticias · 🧠 Conceptos nuevos: [[X]], [[Y]] · 🔎 {n} búsquedas
+
+## 🤓 Dato curioso
+## 🔥 El viral del día
+## 🌍 Radar IA general
+## 👁️ Visión por computador
+## 🧠 Concepto del día
+## 🛠️ Herramientas
+## 🧪 Pruébalo hoy
+## 🧐 Mito vs realidad
+## ⚡ Despliegue eficiente
+## 📄 Paper
+## 🔗 Para profundizar
+
+---
+<small>Fuentes que fallaron hoy: … · Búsquedas: … · Generado: {hora}</small>
+```
+
+Cantidades orientativas: Dato curioso 1 · Viral 1 (la más desarrollada) · Radar 4–6 breves · Visión 2–4 · Concepto 1 · Herramientas 1–3 · Pruébalo 1 · Mito vs realidad 1 · Despliegue 2–3 · Paper 1 (en 5 puntos clave, con un diagrama Mermaid si ayuda) · Para profundizar 3–5.
+
+- **Para profundizar** tiene que estar **relacionado con lo que ha salido ese día**: lecturas largas, tutoriales o papers de base de los temas del boletín. Cada enlace va con una línea diciendo a qué noticia amplía.
+- Si una sección no tiene nada a la altura, pon una línea diciéndolo. **No rellenes con contenido flojo.**
+
+## 6. Formato de las notas
+
+### Concepto: `Conceptos/{Nombre}.md`
+```markdown
+---
+tipo_nota: concepto
+tema: {vision | despliegue | ia-general | ...}
+---
+# {Nombre}
+**En una frase:** …
+
+## Explicación
+…(con cifras y un ejemplo)
+
+## Más a fondo
+…(lo que se va añadiendo en apariciones posteriores)
+
+## Apariciones
+- [[{hoy}#{sección}]]: qué se dijo
+```
+
+### Curiosidad: `Curiosidades/{hoy} - {título corto}.md`
+```markdown
+---
+tipo_nota: curiosidad
+tema: {tema}
+explicacion: "{pocas palabras}"
+enlace: {url}
+seccion: "[[{hoy}#🤓 Dato curioso]]"
+fecha: {hoy}
+---
+{texto completo del dato curioso, con su cifra exacta}
+```
+
+### Fuente: `Fuentes/{hoy} - {título corto}.md` (una por artículo citado)
+```markdown
+---
+tipo_nota: fuente
+tema: {tema}
+tipo: {blog | paper | repo | foro | noticia | oficial | video | red social}
+explicacion: "{qué cuenta, en pocas palabras}"
+enlace: {url del artículo concreto}
+seccion: "[[{hoy}#{sección exacta donde se citó}]]"
+fecha: {hoy}
+---
+```
+
+Los títulos cortos no llevan caracteres prohibidos en nombres de fichero (`\ / : * ? " < > |`).
