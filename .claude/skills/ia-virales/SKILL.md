@@ -53,15 +53,15 @@ No hay lista cerrada de fuentes. Combina tres capas:
 | Papers | arXiv cs.CV / cs.LG new, CVPR/ICCV/ECCV/NeurIPS paper, Hugging Face daily papers |
 | Curiosidades | AI fun fact, AI history anecdote, weird AI experiment |
 
-**b) Feeds directos (semillas, no límite)** con curl/urllib usando el proxy de `config.json`:
-- arXiv RSS: `https://rss.arxiv.org/rss/cs.CV`, `https://rss.arxiv.org/rss/cs.LG`
-- Hugging Face Daily Papers: `https://huggingface.co/api/daily_papers`
-- Hacker News (Algolia): `https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI`
-- Releases de GitHub (Atom `https://github.com/{org}/{repo}/releases.atom`) de: NVIDIA/TensorRT, microsoft/onnxruntime, openvinotoolkit/openvino, ultralytics/ultralytics, pytorch/pytorch, huggingface/transformers, facebookresearch/sam2
+**b) Feeds directos (semillas, no límite).** Ejecuta desde la raíz del vault:
+`python -I .claude/skills/ia-virales/scripts/feeds.py --horas 72`
+Devuelve JSON con arXiv cs.CV y cs.LG, Hugging Face Daily Papers, Hacker News y releases de GitHub (TensorRT, ONNX Runtime, OpenVINO, Ultralytics, PyTorch, Transformers, SAM2). Los fallos que lleguen en `errores` van al pie del boletín.
 
 **c) Descubrimiento.** Si un resultado enlaza a una fuente nueva interesante, síguela. Cualquier dominio vale; no hay lista negra.
 
-**Reddit** (regla 2.3): subreddits de partida para multireddit (`r/a+b+c/.rss`), ampliables: MachineLearning, computervision, LocalLLaMA, StableDiffusion, deeplearning, artificial, OpenAI, singularity, robotics, nvidia, learnmachinelearning, MLQuestions, datascience, LanguageTechnology, reinforcementlearning, ArtificialInteligence, ollama, comfyui, MachineLearningNews. Además, búsqueda global (`/search.rss?q=...&sort=top&t=day`) con 3–5 consultas de los bloques anteriores.
+**Reddit** (regla 2.3). Usa siempre el script, que aplica la regla (OAuth → RSS → no disponible, con 20 s entre peticiones) y nunca muestra secretos:
+`python -I .claude/skills/ia-virales/scripts/reddit.py --subs MachineLearning computervision LocalLLaMA StableDiffusion deeplearning artificial OpenAI singularity robotics nvidia learnmachinelearning MLQuestions datascience LanguageTechnology reinforcementlearning ArtificialInteligence ollama comfyui MachineLearningNews --consultas "<3–5 consultas de los bloques>"`
+La lista de subreddits es un punto de partida y puedes ampliarla. Si devuelve `modo: no_disponible`, anótalo en el pie ("Reddit no disponible hoy") y sigue.
 
 ### 3.3 Seleccionar
 Puntúa cada candidato según:
@@ -87,7 +87,7 @@ Sigue la plantilla del apartado 5 y el estilo del apartado 4.
 ### 3.6 Elementos visuales
 - **Mermaid:** úsalo cuando un diagrama explique mejor que el texto (pipelines, arquitecturas, flujos de despliegue). Es texto, así que no hay límite.
 - **GIF:** **solo** cuando un proceso se entienda mucho mejor animado (convolución, NMS, cuantización, atención, pruning…) o cuando el usuario lo pida. No hay calendario fijo.
-  - Genéralo con un script de Python (Pillow + numpy) en la caché temporal: estilo esquemático y limpio, ≤ 600 px de ancho, ≤ 64 colores, ~12–15 fps, en bucle.
+  - Genéralo con un script de Python (Pillow + numpy) en `.claude/skills/ia-virales/.tmp/` (no va a Git): estilo esquemático y limpio, ≤ 600 px de ancho, ≤ 64 colores, ~12–15 fps, en bucle.
   - Guárdalo como `assets/{hoy}-{nombre}.gif`. Si pasa de 500 KB, reduce colores, fotogramas o tamaño hasta que entre.
   - Incrústalo en el boletín con `![[{hoy}-{nombre}.gif]]` y también en la nota del concepto.
 
@@ -95,11 +95,18 @@ Sigue la plantilla del apartado 5 y el estilo del apartado 4.
 Desde la raíz del vault: `git add -A`, `git commit -m "Boletín {hoy}"` y `git push`. Si el push falla, no reintentes en bucle: anótalo en el pie.
 
 ### Código
-Todo el código de esta skill (aviso, lanzador, GIFs reutilizables) vive en `scripts/`, dentro de esta carpeta y, por tanto, dentro del vault y en Git. Los scripts de un solo uso (p. ej. el de un GIF concreto) se ejecutan en la caché temporal y no se guardan, salvo que se conviertan en una utilidad reutilizable; en ese caso van a `scripts/`.
+Todo el código de esta skill vive en `scripts/`, dentro del vault y en Git:
+- `lanzar.ps1`: lo ejecuta la tarea programada. Controla el horario y la ejecución única, y te lanza en modo automático.
+- `avisar.ps1`: notificación de Windows.
+- `registrar-tarea.ps1`: crea la tarea programada en una máquina nueva.
+- `feeds.py` y `reddit.py`: recogida de fuentes.
+
+Los scripts de un solo uso (p. ej. el de un GIF concreto) van en `.claude/skills/ia-virales/.tmp/` y no se guardan en Git, salvo que se conviertan en una utilidad reutilizable; en ese caso van a `scripts/`.
+
+Usa la herramienta **Bash** para ejecutar comandos, con rutas relativas a la raíz del vault.
 
 ### 3.8 Aviso
-Ejecuta `scripts/avisar.ps1` con la ruta del boletín. Muestra una notificación de Windows que abre `obsidian://open?vault=IA%20Virales&file=Boletines%2F{hoy}`.
-*(Pendiente: el script se crea en el siguiente paso.)*
+No avises tú: cuando la ejecución viene de la tarea programada, `lanzar.ps1` muestra la notificación al terminar. Si la ejecución es manual, termina diciendo la ruta del boletín generado.
 
 ## 4. Estilo
 
