@@ -87,7 +87,7 @@ Sigue la plantilla del apartado 5 y el estilo del apartado 4.
 ### 3.6 Elementos visuales
 - **Mermaid:** úsalo cuando un diagrama explique mejor que el texto (pipelines, arquitecturas, flujos de despliegue). Es texto, así que no hay límite.
 - **GIF:** **solo** cuando un proceso se entienda mucho mejor animado (convolución, NMS, cuantización, atención, pruning…) o cuando el usuario lo pida. No hay calendario fijo.
-  - Genéralo con un script de Python (Pillow + numpy) en `.claude/skills/ia-virales/.tmp/` (no va a Git): estilo esquemático y limpio, ≤ 600 px de ancho, ≤ 64 colores, ~12–15 fps, en bucle.
+  - Genéralo con un script de Python (Pillow + numpy) en `.tmp/` (en la raíz del vault) (no va a Git): estilo esquemático y limpio, ≤ 600 px de ancho, ≤ 64 colores, ~12–15 fps, en bucle.
   - Guárdalo como `assets/{hoy}-{nombre}.gif`. Si pasa de 500 KB, reduce colores, fotogramas o tamaño hasta que entre.
   - Incrústalo en el boletín con `![[{hoy}-{nombre}.gif]]` y también en la nota del concepto.
 
@@ -101,7 +101,7 @@ Todo el código de esta skill vive en `scripts/`, dentro del vault y en Git:
 - `registrar-tarea.ps1`: crea la tarea programada en una máquina nueva.
 - `feeds.py` y `reddit.py`: recogida de fuentes.
 
-Los scripts de un solo uso (p. ej. el de un GIF concreto) van en `.claude/skills/ia-virales/.tmp/` y no se guardan en Git, salvo que se conviertan en una utilidad reutilizable; en ese caso van a `scripts/`.
+Los scripts de un solo uso (p. ej. el de un GIF concreto) van en `.tmp/` (en la raíz del vault) y no se guardan en Git, salvo que se conviertan en una utilidad reutilizable; en ese caso van a `scripts/`.
 
 Usa la herramienta **Bash** para ejecutar comandos, con rutas relativas a la raíz del vault.
 

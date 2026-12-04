@@ -15,4 +15,4 @@ desktop.ini
 .claude/skills/ia-virales/config.json
 .claude/settings.local.json
 .claude/skills/ia-virales/logs/
-.claude/skills/ia-virales/.tmp/
+.tmp/
