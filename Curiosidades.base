@@ -1,0 +1,30 @@
+filters:
+  and:
+    - file.inFolder("Curiosidades")
+    - file.ext == "md"
+views:
+  - type: table
+    name: Todas
+    order:
+      - file.name
+      - fecha
+      - tema
+      - gracia
+      - boletin
+      - fuente
+  - type: table
+    name: Por tema
+    groupBy:
+      property: tema
+      direction: ASC
+    order:
+      - file.name
+      - fecha
+      - gracia
+      - boletin
+  - type: cards
+    name: Tarjetas
+    order:
+      - file.name
+      - tema
+      - fecha

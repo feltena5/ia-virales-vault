@@ -7,3 +7,9 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 🧠 Conceptos más citados
 <!-- La skill actualiza esta lista -->
+
+## 🤓 Curiosidades
+![[Curiosidades.base]]
+
+## 🌐 Fuentes
+![[Fuentes.base]]
