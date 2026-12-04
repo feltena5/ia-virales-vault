@@ -113,7 +113,7 @@ Ejecuta `scripts/avisar.ps1` con la ruta del boletín. Muestra una notificación
 ### {Titular con la cifra clave}
 **TL;DR:** una frase con el dato principal.
 
-**¿Y esto qué significa?** 3–6 frases divulgativas, con cifras exactas y contexto (frente a qué, en qué hardware, con qué dataset).
+**¿Y esto qué significa?** 2–4 frases cortas y divulgativas, con cifras exactas y contexto (frente a qué, en qué hardware, con qué dataset).
 
 > [!example] Ejemplo
 > Comando, snippet o analogía.
@@ -147,11 +147,39 @@ fecha: {hoy}
 ## 📄 Paper
 ## 🔗 Para profundizar
 
+> [!note]- 📥 Más noticias de hoy (no cuentan para los 10 min)
+
 ---
 <small>Fuentes que fallaron hoy: … · Búsquedas: … · Generado: {hora}</small>
 ```
 
-Cantidades orientativas: Dato curioso 1 · Viral 1 (la más desarrollada) · Radar 4–6 breves · Visión 2–4 · Concepto 1 · Herramientas 1–3 · Pruébalo 1 · Mito vs realidad 1 · Despliegue 2–3 · Paper 1 (en 5 puntos clave, con un diagrama Mermaid si ayuda) · Para profundizar 3–5.
+### Presupuesto de lectura (imperativo)
+**El boletín se lee en 10 minutos de lectura ligera: máximo ~2.000 palabras en total**, sin contar código, tablas ni enlaces. Esta regla manda sobre todo lo demás. Si hay que recortar, se quitan noticias, no se comprimen todas hasta que resulten densas.
+
+| Sección | Cantidad | Palabras aprox. |
+|---|---|---|
+| 🤓 Dato curioso | 1 | 50–70 |
+| 🔥 El viral del día | 1 (la más desarrollada) | 180–220 |
+| 🌍 Radar IA general | 4–6, **una línea cada una** | 100–130 en total |
+| 👁️ Visión por computador | 2–3 | 120–150 cada una |
+| 🧠 Concepto del día | 1 | 130–160 |
+| 🛠️ Herramientas | 1–2 | 60–80 cada una |
+| 🧪 Pruébalo hoy | 1 | 80–110, más el snippet |
+| 🧐 Mito vs realidad | 1 | 100–130 |
+| ⚡ Despliegue eficiente | 2 | 120–150 cada una |
+| 📄 Paper | 1, en 5 puntos | 150–180 |
+| 🔗 Para profundizar | 3–4, una línea cada uno | 60–80 en total |
+
+Antes de guardar, **cuenta las palabras**. Si pasa de 2.100, recorta: primero quita la noticia menos relevante de las secciones con varias y después acorta explicaciones. Nunca recortes las cifras.
+
+### 📥 Lo que no cabe
+Si sobran noticias buenas, van al final dentro de un **callout plegado**, que no cuenta para el tiempo de lectura:
+
+```markdown
+> [!note]- 📥 Más noticias de hoy (no cuentan para los 10 min)
+> - **Titular con cifra**: una frase. [Enlace](url)
+```
+Como mucho 10 líneas, una por noticia.
 
 - **Para profundizar** tiene que estar **relacionado con lo que ha salido ese día**: lecturas largas, tutoriales o papers de base de los temas del boletín. Cada enlace va con una línea diciendo a qué noticia amplía.
 - Si una sección no tiene nada a la altura, pon una línea diciéndolo. **No rellenes con contenido flojo.**
