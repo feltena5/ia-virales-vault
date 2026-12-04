@@ -94,6 +94,9 @@ Sigue la plantilla del apartado 5 y el estilo del apartado 4.
 ### 3.7 Git
 Desde la raíz del vault: `git add -A`, `git commit -m "Boletín {hoy}"` y `git push`. Si el push falla, no reintentes en bucle: anótalo en el pie.
 
+### Código
+Todo el código de esta skill (aviso, lanzador, GIFs reutilizables) vive en `scripts/`, dentro de esta carpeta y, por tanto, dentro del vault y en Git. Los scripts de un solo uso (p. ej. el de un GIF concreto) se ejecutan en la caché temporal y no se guardan, salvo que se conviertan en una utilidad reutilizable; en ese caso van a `scripts/`.
+
 ### 3.8 Aviso
 Ejecuta `scripts/avisar.ps1` con la ruta del boletín. Muestra una notificación de Windows que abre `obsidian://open?vault=IA%20Virales&file=Boletines%2F{hoy}`.
 *(Pendiente: el script se crea en el siguiente paso.)*
@@ -148,15 +151,18 @@ fecha: {hoy}
 ## 🔗 Para profundizar
 
 > [!note]- 📥 Más noticias de hoy (no cuentan para los 10 min)
+> (solo si hay algo excepcional; si no, se omite este bloque)
 
 ---
 <small>Fuentes que fallaron hoy: … · Búsquedas: … · Generado: {hora}</small>
 ```
 
 ### Presupuesto de lectura (imperativo)
-**El boletín se lee en 10 minutos de lectura ligera: máximo ~2.000 palabras en total**, sin contar código, tablas ni enlaces. Esta regla manda sobre todo lo demás. Si hay que recortar, se quitan noticias, no se comprimen todas hasta que resulten densas.
+**El boletín se lee en 10 minutos de lectura ligera: máximo ~2.000 palabras en total**, sin contar código, tablas ni enlaces. Esta regla manda sobre todo lo demás.
 
-| Sección | Cantidad | Palabras aprox. |
+**Calidad antes que cantidad.** Las cantidades de la tabla son **máximos, no objetivos**. Si una noticia necesita más espacio para entenderse bien, esa sección lleva solo esa noticia, aunque la tabla permita más. Nunca se busca meter el mayor número posible de noticias.
+
+| Sección | Cantidad máxima | Palabras aprox. |
 |---|---|---|
 | 🤓 Dato curioso | 1 | 50–70 |
 | 🔥 El viral del día | 1 (la más desarrollada) | 180–220 |
@@ -170,16 +176,20 @@ fecha: {hoy}
 | 📄 Paper | 1, en 5 puntos | 150–180 |
 | 🔗 Para profundizar | 3–4, una línea cada uno | 60–80 en total |
 
-Antes de guardar, **cuenta las palabras**. Si pasa de 2.100, recorta: primero quita la noticia menos relevante de las secciones con varias y después acorta explicaciones. Nunca recortes las cifras.
+Antes de guardar, **cuenta las palabras**. Si pasa de 2.100, recorta en este orden:
+1. En las secciones con varias noticias, quita la menos relevante. **Ninguna sección se queda vacía por recortar: siempre queda al menos una noticia.**
+2. Si con una noticia por sección sigue sin caber, **comprime** las explicaciones (menos contexto, frases más cortas), empezando por las secciones menos prioritarias para el lector.
+3. Nunca recortes las cifras ni los enlaces.
 
-### 📥 Lo que no cabe
-Si sobran noticias buenas, van al final dentro de un **callout plegado**, que no cuenta para el tiempo de lectura:
+(Una sección solo puede quedar sin noticia si ese día **no hay material** a la altura. En ese caso lleva una línea diciéndolo. Nunca por falta de espacio.)
+
+### 📥 Más noticias de hoy (excepcional)
+Este callout plegado **normalmente no aparece**. Solo se usa para algo **increíble** que se ha quedado fuera porque había otra noticia todavía más increíble en su sección. Tiene que ser muy anecdótico: **como mucho 3 líneas**, y si no hay nada así, no se pone.
 
 ```markdown
 > [!note]- 📥 Más noticias de hoy (no cuentan para los 10 min)
 > - **Titular con cifra**: una frase. [Enlace](url)
 ```
-Como mucho 10 líneas, una por noticia.
 
 - **Para profundizar** tiene que estar **relacionado con lo que ha salido ese día**: lecturas largas, tutoriales o papers de base de los temas del boletín. Cada enlace va con una línea diciendo a qué noticia amplía.
 - Si una sección no tiene nada a la altura, pon una línea diciéndolo. **No rellenes con contenido flojo.**
