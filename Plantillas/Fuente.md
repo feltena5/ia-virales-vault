@@ -1,13 +1,10 @@
 ---
-url: https://ejemplo.com
-dominio: ejemplo.com
+tipo_nota: fuente
+tema: vision
 tipo: blog
-temas:
-  - vision
-veces_citada: 1
-primera_vez: 2026-01-01
-ultima_vez: 2026-01-01
-fiabilidad: media
-estado: activa
+explicacion: "Qué aporta esta fuente, en pocas palabras"
+enlace: https://ejemplo.com
+seccion: "[[2026-01-01#👁️ Visión por computador]]"
+fecha: 2026-01-01
 ---
-Notas sobre la fuente: qué suele aportar, si exagera, si tiene paywall...
+Notas sobre la fuente.

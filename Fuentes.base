@@ -1,40 +1,14 @@
 filters:
   and:
-    - file.inFolder("Fuentes")
-    - file.ext == "md"
+    - tipo_nota == "fuente"
+    - '!file.inFolder("Plantillas")'
 views:
   - type: table
-    name: Todas
+    name: Fuentes
     order:
-      - file.name
+      - tema
       - tipo
-      - temas
-      - veces_citada
-      - ultima_vez
-      - fiabilidad
-      - estado
-      - url
-  - type: table
-    name: Por tipo
-    groupBy:
-      property: tipo
-      direction: ASC
-    order:
-      - file.name
-      - veces_citada
-      - fiabilidad
-      - ultima_vez
-  - type: table
-    name: Whitelist / Blacklist
-    filters:
-      or:
-        - estado == "whitelist"
-        - estado == "blacklist"
-    groupBy:
-      property: estado
-      direction: ASC
-    order:
-      - file.name
-      - tipo
-      - veces_citada
-      - url
+      - explicacion
+      - enlace
+      - seccion
+      - fecha
