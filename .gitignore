@@ -1,0 +1,12 @@
+# Obsidian: estado local que cambia constantemente
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+# Nunca imagenes pesadas sueltas fuera de assets/ (GIF <=500 KB)
+*.mp4
+*.mov
