@@ -4,14 +4,19 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 📰 Últimos boletines
 <!-- La skill actualiza esta lista -->
+- [[2026-12-15]]: DeepSeek V4.1-Flash-1214, poda estructurada y la trampa de alinear canales en INT8
+- [[2026-12-14]]: MIRAGE, KV cache y por qué FP8 no acelera el ViT en HD
 - [[2026-12-04]]: Qwen4-35B-A3B, NVFP4 y por qué 4 bits no siempre es más rápido
 
 ## 🧠 Conceptos más citados
 <!-- La skill actualiza esta lista -->
-1. [[NVFP4]] (2)
-2. [[Mixture of Experts]] (2)
-3. [[Precisión mixta]] (1)
-4. [[Embedding multimodal]] (1)
+1. [[NVFP4]] (5)
+2. [[Mixture of Experts]] (4)
+3. [[KV cache]] (3)
+4. [[Poda estructurada]] (3)
+5. [[FP8]] (2)
+6. [[Precisión mixta]] (1)
+7. [[Embedding multimodal]] (1)
 
 ## 🤓 Curiosidades
 ![[Curiosidades.base]]

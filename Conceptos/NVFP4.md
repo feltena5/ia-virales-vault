@@ -24,7 +24,12 @@ flowchart LR
 Ejemplo: en Qwen3.5-9B a NVFP4, optimizar códigos y escalas a la vez (CHALICE) baja la perplejidad en WikiText-2 de 9,28 a 8,81 sin cambiar el formato.
 
 ## Más a fondo
+- **Llevar el microscaling al extremo: una escala por peso (ASIQ, dic 2026).** Si NVFP4 da una escala a cada bloque de 16, ASIQ da a **cada peso** una escala discreta, con una escala base compartida por matriz. Solo sale a cuenta en hardware de computación en memoria (CIM), donde la escala vive en el propio chip: la mantisa entera en una celda RRAM y la escala en un estado de umbral de un FeFET. A 4 bits, ViT-Base en ImageNet pasa de 76,11 % (INT) a 77,75 %; a 5 bits, el error L2 de cuantización baja un 24,5 % frente a INT5. Resultados simulados (45 nm, 200 MHz). [arXiv 2612.16186](https://arxiv.org/abs/2612.16186)
+- **MXFP4 en producción para los expertos de un MoE (DeepSeek V4.1-Flash-1214, dic 2026).** Pese a que sus escalas E8M0 (potencias de dos) degradan más que las E4M3 de NVFP4, DeepSeek publica sus expertos enrutados en **MXFP4**, con los pesos no-expertos en MXFP8 y embeddings y cabeza de salida en BF16, según VentureBeat. Lectura práctica: los expertos son la mayor parte de la memoria de un MoE, así que es donde más rinde bajar a 4 bits; y MXFP4 es un formato estándar del OCP (Open Compute Project), no solo de NVIDIA. [VentureBeat](https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control)
 
 ## Apariciones
 - [[2026-12-04#🧠 Concepto del día]]: qué es, bloques de 16 con escala E4M3 y diferencia con MXFP4
 - [[2026-12-04#⚡ Despliegue eficiente]]: CHALICE optimiza códigos y escalas a la vez
+- [[2026-12-14#⚡ Despliegue eficiente]]: ASIQ, una escala por peso en hardware de computación en memoria
+- [[2026-12-14#🛠️ Herramientas]]: ONNX Runtime 1.32 admite expertos MoE en NVFP4 con offload a CPU
+- [[2026-12-15#🔥 El viral del día]]: DeepSeek V4.1-Flash-1214 publica sus expertos en MXFP4, el primo de NVFP4

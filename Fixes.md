@@ -1,0 +1,3 @@
+Esto es un documento que va a recoger las mejoras de la skill.
+En algunas noticias gastas texto en darme una lista de nombres de modelos que no aportan nada, eso debería quedarse en el enlace por si quiero profundizar.
+Luego habría que añadir alguna lista como de leer más tarde, por ejemplo lo de depth pro de apple del día 4 me parece interesante pro no quiero leerlo ahora mismo. Tiene que ser de uan forma fácil, con un tick al lado del texto o algo así. Se pueden instalar plugins en obsidian si fuera necesario, aunque de primeras intentar que no. Este tambien m einteresa mucho ### Comprimir sin reentrenar: ×2,0–3,9 menos latencia con una regla de no inferioridad
