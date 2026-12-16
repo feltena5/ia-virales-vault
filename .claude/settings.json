@@ -6,7 +6,6 @@
       "WebFetch",
       "Read(./**)",
       "Edit(./**)",
-      "Write(./**)",
       "Glob",
       "Grep",
       "Bash(python:*)",
@@ -29,7 +28,9 @@
       "Bash(date:*)",
       "Bash(mkdir:*)",
       "Bash(stat:*)",
-      "Bash(du:*)"
+      "Bash(du:*)",
+      "Bash(cd:*)",
+      "Bash(echo:*)"
     ],
     "deny": [
       "Read(./.secretos/**)",

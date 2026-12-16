@@ -46,7 +46,12 @@ try {
 
     Set-Location $vault
     $ErrorActionPreference = 'Continue'
-    git pull --rebase --quiet 2>&1 | ForEach-Object { Log "git pull: $_" }
+    # --autostash: si hay cambios tuyos sin commitear (p. ej. ediciones a mano), el pull no se bloquea
+    git pull --rebase --autostash --quiet 2>&1 | ForEach-Object { Log "git pull: $_" }
+
+    # Token de larga duracion para ejecuciones desatendidas (claude setup-token), si existe
+    $tokFile = Join-Path $vault '.secretos\claude_token.txt'
+    if (Test-Path $tokFile) { $env:CLAUDE_CODE_OAUTH_TOKEN = (Get-Content $tokFile -Raw).Trim() }
 
     $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
     if (-not $claude) { $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe' }
@@ -57,8 +62,15 @@ try {
     $inicio = Get-Date
     $env:IA_VIRALES_LANZADOR = '1'
     Log 'Lanzando claude'
-    & $claude -p $prompt --permission-mode dontAsk 2>&1 | ForEach-Object { Add-Content -Path $log -Value $_ -Encoding UTF8 }
-    Log "claude ha terminado (codigo $LASTEXITCODE)"
+    # Proceso aparte con su propia consola oculta: si claude emite un Ctrl+C al salir,
+    # no mata a este lanzador (2026-12-16 murio con 0xC000013A y no abrio el boletin).
+    $out = Join-Path $logs "$hoy.claude.out.txt"
+    $err = Join-Path $logs "$hoy.claude.err.txt"
+    $args_ = @('-p', ('"' + $prompt + '"'), '--permission-mode', 'dontAsk')
+    $proc = Start-Process -FilePath $claude -ArgumentList $args_ -WorkingDirectory $vault -WindowStyle Hidden `
+        -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -Wait
+    foreach ($f in $err, $out) { if (Test-Path $f) { Get-Content $f -Encoding UTF8 | Add-Content -Path $log -Encoding UTF8; Remove-Item $f -ErrorAction SilentlyContinue } }
+    Log "claude ha terminado (codigo $($proc.ExitCode))"
 
     if ((Test-Path $boletin) -and ((Get-Item $boletin).LastWriteTime -gt $inicio)) {
         & $avisar -Boletin $boletin

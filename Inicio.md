@@ -8,6 +8,8 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 - [[2026-12-14]]: MIRAGE, KV cache y por qué FP8 no acelera el ViT en HD
 - [[2026-12-04]]: Qwen4-35B-A3B, NVFP4 y por qué 4 bits no siempre es más rápido
 
+![[Boletines.base]]
+
 ## 🧠 Conceptos más citados
 <!-- La skill actualiza esta lista -->
 1. [[NVFP4]] (5)

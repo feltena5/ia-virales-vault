@@ -1,0 +1,13 @@
+filters:
+  and:
+    - tipo_nota == "boletin"
+views:
+  - type: table
+    name: Boletines
+    order:
+      - file.name
+      - fecha
+      - interesante
+    sort:
+      - property: fecha
+        direction: DESC

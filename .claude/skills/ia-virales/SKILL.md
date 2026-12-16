@@ -75,6 +75,11 @@ Antes de escribir cifras, **lee la fuente original** con WebFetch (paper, repo, 
 ### 3.4 Escribir el boletín
 Sigue la plantilla del apartado 5 y el estilo del apartado 4.
 
+### 3.4.1 Marcar elementos interesantes
+- En el frontmatter, añade `interesante: false`. Es una propiedad checkbox de Obsidian para marcar el boletín completo; no la marques automáticamente.
+- Debajo de cada encabezado `##` de la plantilla, añade `- [ ] Sección interesante`. La casilla marca la sección completa y no debe cambiar el texto exacto del encabezado.
+- Al rehacer un boletín existente, conserva el valor de `interesante` y el estado de las casillas que ya estuvieran marcadas.
+
 ### 3.5 Actualizar el vault
 1. **Conceptos:** para cada concepto técnico importante del boletín:
    - Si **no existe** `Conceptos/{Concepto}.md`: explícalo en el boletín y crea la nota (formato en el apartado 6).
@@ -82,7 +87,7 @@ Sigue la plantilla del apartado 5 y el estilo del apartado 4.
    - En ambos casos, añade una línea en `## Apariciones` de la nota.
 2. **Curiosidades:** una nota por dato curioso en `Curiosidades/` (formato en el apartado 6).
 3. **Fuentes:** una nota **por cada artículo citado** en `Fuentes/` (formato en el apartado 6).
-4. **Inicio.md:** actualiza "Últimos boletines" (los 10 últimos, del más nuevo al más antiguo) y "Conceptos más citados" (top 10 según el número de líneas en Apariciones).
+4. **Inicio.md:** actualiza "Últimos boletines" (los 10 últimos, del más nuevo al más antiguo) y "Conceptos más citados" (top 10 según el número de líneas en Apariciones). Conserva la incrustación `![[Boletines.base]]`.
 
 ### 3.6 Elementos visuales
 - **Mermaid:** úsalo cuando un diagrama explique mejor que el texto (pipelines, arquitecturas, flujos de despliegue). Es texto, así que no hay límite.
@@ -104,6 +109,9 @@ Todo el código de esta skill vive en `scripts/`, dentro del vault y en Git:
 Los scripts de un solo uso (p. ej. el de un GIF concreto) van en `.tmp/` (en la raíz del vault) y no se guardan en Git, salvo que se conviertan en una utilidad reutilizable; en ese caso van a `scripts/`.
 
 Usa la herramienta **Bash** para ejecutar comandos, con rutas relativas a la raíz del vault.
+- Ya estás en la raíz del vault: **no hagas `cd`**.
+- **Un comando por llamada.** No encadenes con `&&`, `;` ni `||`. En modo automático solo están permitidos comandos concretos (`python`, `git add/commit/push/pull/status/log/diff`, `ls`, `cat`, `head`, `tail`, `grep`, `find`, `wc`, `date`, `mkdir`, `stat`, `du`, `curl`), y una cadena con algo no permitido se deniega entera.
+- Si te deniegan un comando, **no abandones Bash**: repítelo de forma más simple (sin `cd`, sin encadenar). Los pasos de `feeds.py`, `reddit.py` y Git son obligatorios.
 
 ### 3.8 Aviso
 No avises tú: cuando la ejecución viene de la tarea programada, `lanzar.ps1` abre el boletín directamente en Obsidian y muestra también una notificación. Si la ejecución es manual, termina diciendo la ruta del boletín generado.
@@ -141,21 +149,33 @@ Los encabezados `##` tienen que ser **exactamente** estos, porque las notas de F
 ---
 tipo_nota: boletin
 fecha: {hoy}
+interesante: false
 ---
 # 📰 IA Virales: {día de la semana} {d} {mes} {año}
 > ⏱️ ~10 min · 🔥 {n} noticias · 🧠 Conceptos nuevos: [[X]], [[Y]] · 🔎 {n} búsquedas
 
 ## 🤓 Dato curioso
+- [ ] Sección interesante
 ## 🔥 El viral del día
+- [ ] Sección interesante
 ## 🌍 Radar IA general
+- [ ] Sección interesante
 ## 👁️ Visión por computador
+- [ ] Sección interesante
 ## 🧠 Concepto del día
+- [ ] Sección interesante
 ## 🛠️ Herramientas
+- [ ] Sección interesante
 ## 🧪 Pruébalo hoy
+- [ ] Sección interesante
 ## 🧐 Mito vs realidad
+- [ ] Sección interesante
 ## ⚡ Despliegue eficiente
+- [ ] Sección interesante
 ## 📄 Paper
+- [ ] Sección interesante
 ## 🔗 Para profundizar
+- [ ] Sección interesante
 
 > [!note]- 📥 Más noticias de hoy (no cuentan para los 10 min)
 > (solo si hay algo excepcional; si no, se omite este bloque)

@@ -1,7 +1,7 @@
 ---
 tipo_nota: curiosidad
 tema: historia
-explicacion: "Larry Roberts, padre de la visión por computador por su tesis de 1963, después dirigió el programa ARPANET"
+explicacion: Larry Roberts, padre de la visión por computador por su tesis de 1963, después dirigió el programa ARPANET
 enlace: https://en.wikipedia.org/wiki/Larry_Roberts_(computer_scientist)
 seccion: "[[2026-12-15#🤓 Dato curioso]]"
 fecha: 2026-12-15
