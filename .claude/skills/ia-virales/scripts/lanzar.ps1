@@ -51,7 +51,7 @@ try {
 
     # Token de larga duracion para ejecuciones desatendidas (claude setup-token), si existe
     $tokFile = Join-Path $vault '.secretos\claude_token.txt'
-    if (Test-Path $tokFile) { $env:CLAUDE_CODE_OAUTH_TOKEN = (Get-Content $tokFile -Raw).Trim() }
+    if (Test-Path $tokFile) { $env:CLAUDE_CODE_OAUTH_TOKEN = (Get-Content $tokFile -Raw) -replace '\s', '' }  # quita saltos de linea del copiado
 
     $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
     if (-not $claude) { $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe' }
