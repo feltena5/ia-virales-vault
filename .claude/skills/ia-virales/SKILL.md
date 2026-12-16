@@ -51,7 +51,7 @@ No hay lista cerrada de fuentes. Combina tres capas:
 | IA general / viral | AI news today, viral AI demo, new LLM release, open-source model, AI agents, multimodal, AI regulation |
 | Herramientas | trending GitHub AI repo, new Python library computer vision, Hugging Face trending |
 | Papers | arXiv cs.CV / cs.LG new, CVPR/ICCV/ECCV/NeurIPS paper, Hugging Face daily papers |
-| Curiosidades | AI fun fact, AI history anecdote, weird AI experiment |
+| Curiosidades | AI milestone, surprising AI record, AI that beat humans at, unexpected emergent behavior, famous AI failure, AI discovery science, computer vision breakthrough moment |
 
 **b) Feeds directos (semillas, no límite).** Ejecuta desde la raíz del vault:
 `python -I .claude/skills/ia-virales/scripts/feeds.py --horas 72`
@@ -69,6 +69,18 @@ Puntúa cada candidato según:
 2. **Novedad:** publicado en las últimas 72 h y no citado en los últimos 30 días.
 3. **Impacto o viralidad:** se comenta en varios sitios, tiene estrellas, upvotes, prensa.
 4. **Verificable:** hay al menos **2 fuentes independientes**. Si solo hay una, puede entrar, pero marcada `⚠️ fuente única`.
+
+**Dato curioso (criterio propio, la regla de las 72 h no aplica):**
+- Es un **hito relevante o sorprendente de la IA**, de cualquier época: de 1950 o de la semana pasada, da igual.
+- Tiene que provocar un "¿en serio?" por lo que **logró o causó**. Por ejemplo:
+  - la primera vez que una máquina hizo algo;
+  - un récord;
+  - un fallo famoso con consecuencias;
+  - un resultado inesperado;
+  - una IA que descubrió algo real;
+  - una cifra que cambia la perspectiva.
+- **No valen las anécdotas biográficas** ("X se doctoró y luego hizo Y") ni las intenciones o planes que no llegaron a nada ("querían resolver la visión en un verano"). Tampoco las efemérides sin un logro detrás.
+- Pregúntate: *¿se lo contaría a un compañero en el café porque es impresionante?* Si la gracia es solo histórica o de nombres, descártalo.
 
 Antes de escribir cifras, **lee la fuente original** con WebFetch (paper, repo, blog oficial) y comprueba los números ahí, no en el titular de un tercero.
 
@@ -119,7 +131,14 @@ No avises tú: cuando la ejecución viene de la tarea programada, `lanzar.ps1` a
 ## 4. Estilo
 
 - **Tono:** newsletter técnica, precisa y con cifras, pero **cercana**: tuteo, frases cortas y algún toque de humor, sin chistes forzados ni ironía que reste precisión.
-- **Nivel:** técnico pero divulgativo. Ninguna sigla sin explicar la primera vez (o enlazar a su `[[Concepto]]` si ya existe).
+- **Nivel:** técnico pero divulgativo.
+- **Siglas y términos poco comunes, SIEMPRE explicados (imperativo):**
+  - **Toda sigla** se explica en cada boletín la primera vez que aparece, aunque sea del campo: YUV, NPU, BPU, mAP, KV, ViT, DiT, LoRA, R@1, FP8...
+  - Las únicas excepciones son IA, GPU, CPU, API y URL.
+  - Si existe su `[[Concepto]]`, enlázalo y añade además una aclaración corta entre paréntesis.
+  - **Lo mismo con cualquier término que no conocería un ingeniero de visión medio**, aunque sea del campo. Por ejemplo, "fotogramas YUV (formato que guarda el brillo, Y, separado del color, U y V; es lo que entregan las cámaras y los decodificadores de vídeo)", *grounding*, *inpainting*, *speculative decoding* o *sparsity* 2:4.
+  - Basta con una aclaración breve entre paréntesis o tras dos puntos; no hace falta un párrafo.
+  - Antes de dar el boletín por terminado, **repásalo buscando siglas y términos sin explicar** y corrígelos.
 - **Nivel progresivo:** lo ya explicado no se repite; se enlaza y se profundiza.
 - **Ejemplos:** mixtos. Un **comando o snippet** cuando se pueda probar; una **analogía** cuando sea más conceptual. Que cada noticia importante tenga uno.
 - **Formato:** mucho formato y fácil de escanear: negritas en las cifras clave, tablas para comparar, callouts de Obsidian (`> [!tip]`, `> [!warning]`, `> [!example]`), emojis en los encabezados.
