@@ -136,7 +136,9 @@ No avises tú: cuando la ejecución viene de la tarea programada, `lanzar.ps1` a
   - **Toda sigla** se explica en cada boletín la primera vez que aparece, aunque sea del campo: YUV, NPU, BPU, mAP, KV, ViT, DiT, LoRA, R@1, FP8...
   - Las únicas excepciones son IA, GPU, CPU, API y URL.
   - Si existe su `[[Concepto]]`, enlázalo y añade además una aclaración corta entre paréntesis.
-  - **Lo mismo con cualquier término que no conocería un ingeniero de visión medio**, aunque sea del campo. Por ejemplo, "fotogramas YUV (formato que guarda el brillo, Y, separado del color, U y V; es lo que entregan las cámaras y los decodificadores de vídeo)", *grounding*, *inpainting*, *speculative decoding* o *sparsity* 2:4.
+  - **Lo mismo con cualquier término que no conocería un ingeniero de visión medio**, aunque sea del campo.
+  - **Referencia del nivel:** el lector domina la visión por computador *clásica* y el despliegue (detección, segmentación, CNN, cuantización, TensorRT...). Todo lo que venga de la **IA generativa, los LLM, los VLM o lo multimodal es reciente y NO cuenta como común**, aunque se use mucho en papers. Explícalo siempre: *inpainting*, *grounding*, difusión, *tokens* visuales, *prompting*, RAG, MoE, *speculative decoding*...
+  - Ante la duda, explícalo. Por ejemplo, "fotogramas YUV (formato que guarda el brillo, Y, separado del color, U y V; es lo que entregan las cámaras y los decodificadores de vídeo)", *grounding*, *inpainting*, *speculative decoding* o *sparsity* 2:4.
   - Basta con una aclaración breve entre paréntesis o tras dos puntos; no hace falta un párrafo.
   - Antes de dar el boletín por terminado, **repásalo buscando siglas y términos sin explicar** y corrígelos.
 - **Nivel progresivo:** lo ya explicado no se repite; se enlaza y se profundiza.
