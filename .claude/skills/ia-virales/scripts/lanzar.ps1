@@ -46,6 +46,28 @@ try {
 
     Set-Location $vault
     $ErrorActionPreference = 'Continue'
+
+    # --- Git detras del proxy corporativo: el SSH no pasa por Zscaler, el HTTPS si ---
+    # Si hay proxy y token (.secretos/github_token.txt, fine-grained PAT con Contents R/W solo en este repo),
+    # todos los git de esta ejecucion (tambien los de claude) van por HTTPS sin tocar el remoto SSH.
+    $ghTok = Join-Path $vault '.secretos\github_token.txt'
+    if ($cfg.proxy -and (Test-Path $ghTok)) {
+        $t = $ghTok -replace '\\', '/'
+        $helper = "!f() { test `"`$1`" = get || exit 0; echo username=x-access-token; printf 'password='; tr -d ' \r\n' < `"$t`"; echo; }; f"
+        $pares = @(
+            @('url.https://github.com/.insteadOf', 'git@github-iavirales:'),
+            @('credential.helper', ''),
+            @('credential.helper', $helper),
+            @('http.proxy', $cfg.proxy),
+            @('http.sslBackend', 'schannel')
+        )
+        $env:GIT_CONFIG_COUNT = $pares.Count
+        for ($i = 0; $i -lt $pares.Count; $i++) {
+            Set-Item "env:GIT_CONFIG_KEY_$i" $pares[$i][0]
+            Set-Item "env:GIT_CONFIG_VALUE_$i" $pares[$i][1]
+        }
+        Log 'Git por HTTPS a traves del proxy'
+    }
     # --autostash: si hay cambios tuyos sin commitear (p. ej. ediciones a mano), el pull no se bloquea
     git pull --rebase --autostash --quiet 2>&1 | ForEach-Object { Log "git pull: $_" }
 

@@ -29,8 +29,10 @@ flowchart LR
 ## Más a fondo
 - **Podar no siempre gana a un modelo más pequeño.** En el mismo paper, YOLOv6-N sin podar a 384 px (5,89 ms, 61,2 mAP) supera en las dos cosas al N podado a 416 px (6,62 ms, 60,8 mAP), y "un M podado queda dominado por un S normal".
 - **Las puertas dinámicas (una máscara por imagen) no compensan en tiempo real:** la red que las calcula cuesta 2,6 veces YOLOv6-N.
+- **Prima dinámica: la [[Poda de tokens]].** En los transformers de visión, la alternativa a quitar canales es quitar tokens de entrada, distintos en cada imagen. No cambia los pesos ni necesita alinear canales, y el ahorro escala con la longitud de la secuencia: con el 10 % de los tokens, ASA-Prune pasa de 119,8 a 17,1 TFLOPs en LLaVA-OneVision-7B.
 
 ## Apariciones
 - [[2026-12-15#🧠 Concepto del día]]: qué es, diferencia con la no estructurada y la trampa de alinear canales
 - [[2026-12-15#⚡ Despliegue eficiente]]: poda aprendida de YOLOv6 medida en RTX 5090, Jetson Orin Nano y TX2
 - [[2026-12-15#🧐 Mito vs realidad]]: podar frente a bajar la resolución o usar un modelo más pequeño
+- [[2026-12-17#🧠 Concepto del día]]: contraste con la poda de tokens, que no toca el modelo

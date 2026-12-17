@@ -11,7 +11,9 @@ Frente a INT8, FP8 reparte los bits entre exponente y mantisa, así que tolera m
 Ejemplo (vLLM, docs v0.32.0): atención del encoder de visión de Qwen3-VL-30B-A3B en GB200 con 3 imágenes por petición. En HD, FP8 va **más lento** (×0,87: 31,77 → 36,39 ms); en 4K, más rápido (×1,18: 543,44 → 460,31 ms). Cuantizar Q/K/V al vuelo cuesta 3 lanzamientos de kernel más quitar el padding, y en secuencias cortas ese peaje se come la ganancia. La precisión en ChartQA no cambia (0,780 → 0,780 con escalas estáticas).
 
 ## Más a fondo
+- **El mismo encoder puede ir más rápido o más lento según el runtime.** Con TensorRT, un encoder CLIP en FP8 va ×1,39 más rápido en una RTX 6000 Ada (blog de NVIDIA). En cambio, un encoder SigLIP en INT8 con BitsAndBytes va ×3,86 más lento en Jetson Orin NX (arXiv 2607.08029). Lo que manda es que exista un kernel fusionado para ese formato en ese hardware.
 
 ## Apariciones
 - [[2026-12-14#🧐 Mito vs realidad]]: FP8 en la atención del ViT solo acelera a partir de QHD
 - [[2026-12-14#🧠 Concepto del día]]: cuantizar la KV cache a FP8 para ahorrar memoria
+- [[2026-12-17#🧐 Mito vs realidad]]: CLIP en FP8 con TensorRT, ×1,39, frente a SigLIP en INT8 con BitsAndBytes, ×3,86 más lento

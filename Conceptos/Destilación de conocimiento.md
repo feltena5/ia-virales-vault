@@ -20,8 +20,10 @@ Ejemplos (diciembre de 2026):
 > El profesor no solo dice "es un gato"; dice "es un gato, un poco lince y nada coche". El alumno aprende también esos matices.
 
 ## Más a fondo
+- **Destilar para cambiar la arquitectura, no solo para encoger.** UniBody (EPFL, diciembre de 2026) inicializa el alumno desde el profesor (Fast SAM 3D Body), le quita el decodificador de manos y la regla de fusión de muñecas, y lo entrena para reproducir la *salida final* del pipeline completo. Solo añade unos 8.000 parámetros nuevos. Las imágenes (COCO y MPII) se usan sin sus etiquetas: las cajas y las muñecas las pone el propio detector del pipeline. Coste: unas 14 horas de GPU y como mucho 6,8 kWh, que según los autores se amortizan tras unos 1,8 millones de inferencias de una persona en A100 (unas 17 h de vídeo a 30 fps). Resultado: de 101 a 57 ms con una persona en A100 y de 29,61 a 29,86 mm de PA-PVE en EHF.
 
 ## Apariciones
 - [[2026-12-16#🔥 El viral del día]]: Scarab, el modelo de openpilot 1.0 en el coche, destilado de Springbok
 - [[2026-12-16#👁️ Visión por computador]]: H2-DETR destila su backbone desde ECDet/DINOv3
 - [[2026-12-16#⚡ Despliegue eficiente]]: DreamLite2 destilado de 20 a 4 pasos
+- [[2026-12-17#👁️ Visión por computador]]: UniBody destila Fast SAM 3D Body sin etiquetas en un solo decodificador

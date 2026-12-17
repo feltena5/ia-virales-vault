@@ -25,8 +25,10 @@ E --> D
 Ejemplo: en ViT-S W4A4 sobre ImageNet, PD-Quant (reconstrucción) tarda 282 min y llega a 72,95 % de top-1; con FastRound, 15,5 min y 75,55 % (FP32: 81,39 %).
 
 ## Más a fondo
+- **El formato no basta: importa quién ejecuta los bits.** ETRI (arXiv 2607.08029, julio de 2026) cuantizó a INT8 con BitsAndBytes el encoder SigLIP de varios VLM en Jetson (JetPack 6.2.1). Con PaliGemma2, la codificación de imagen pasó de 311,9 a 1.203,5 ms en Orin NX (×3,86 más lenta) y de 98,5 a 459,1 ms en AGX Orin (×4,66), sin perder precisión. Kosmos-2.5, que no usa SigLIP, solo empeoró ×1,15. Según los autores, el kernel INT8 de BitsAndBytes fragmenta la ejecución del ViT en lugar de sustituir el GEMM por uno más rápido. Moraleja: mide siempre la latencia en el dispositivo y con el runtime final (TensorRT, ONNX Runtime…), no solo la precisión.
 
 ## Apariciones
 - [[2026-12-16#🧠 Concepto del día]]: calibración frente a reconstrucción y por qué redondear al más cercano no basta
 - [[2026-12-16#⚡ Despliegue eficiente]]: FastRound acelera la reconstrucción ×13,5–21,3 con SignSGD
 - [[2026-12-16#🧪 Pruébalo hoy]]: ajustar el redondeo de una capa INT4 con el signo del gradiente
+- [[2026-12-17#🧐 Mito vs realidad]]: INT8 con BitsAndBytes hace el encoder SigLIP ×3,86 más lento en Jetson Orin NX

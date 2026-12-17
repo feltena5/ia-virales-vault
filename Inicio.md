@@ -4,6 +4,7 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 📰 Últimos boletines
 <!-- La skill actualiza esta lista -->
+- [[2026-12-17]]: la IA que suspende los informes de TAC, UniBody y la poda de tokens
 - [[2026-12-16]]: openpilot 1.0, cuantización post-entrenamiento y destilación de conocimiento
 - [[2026-12-15]]: DeepSeek V4.1-Flash-1214, poda estructurada y la trampa de alinear canales en INT8
 - [[2026-12-14]]: MIRAGE, KV cache y por qué FP8 no acelera el ViT en HD
@@ -15,13 +16,14 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 <!-- La skill actualiza esta lista -->
 1. [[NVFP4]] (6)
 2. [[Mixture of Experts]] (4)
-3. [[KV cache]] (3)
-4. [[Poda estructurada]] (3)
-5. [[Cuantización post-entrenamiento]] (3)
-6. [[Destilación de conocimiento]] (3)
-7. [[FP8]] (2)
-8. [[Precisión mixta]] (2)
-9. [[Embedding multimodal]] (1)
+3. [[Poda estructurada]] (4)
+4. [[Cuantización post-entrenamiento]] (4)
+5. [[Destilación de conocimiento]] (4)
+6. [[KV cache]] (3)
+7. [[FP8]] (3)
+8. [[Poda de tokens]] (3)
+9. [[Precisión mixta]] (2)
+10. [[Embedding multimodal]] (1)
 
 ## 🤓 Curiosidades
 ![[Curiosidades.base]]
