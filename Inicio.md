@@ -4,6 +4,7 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 📰 Últimos boletines
 <!-- La skill actualiza esta lista -->
+- [[2026-12-18]]: Mistral 5 Flash y Nano, cámaras de eventos y el OCR más rápido de YOLO
 - [[2026-12-17]]: la IA que suspende los informes de TAC, UniBody y la poda de tokens
 - [[2026-12-16]]: openpilot 1.0, cuantización post-entrenamiento y destilación de conocimiento
 - [[2026-12-15]]: DeepSeek V4.1-Flash-1214, poda estructurada y la trampa de alinear canales en INT8
@@ -14,16 +15,16 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 🧠 Conceptos más citados
 <!-- La skill actualiza esta lista -->
-1. [[NVFP4]] (6)
-2. [[Mixture of Experts]] (4)
-3. [[Poda estructurada]] (4)
+1. [[NVFP4]] (7)
+2. [[Mixture of Experts]] (5)
+3. [[Poda estructurada]] (5)
 4. [[Cuantización post-entrenamiento]] (4)
 5. [[Destilación de conocimiento]] (4)
 6. [[KV cache]] (3)
 7. [[FP8]] (3)
 8. [[Poda de tokens]] (3)
 9. [[Precisión mixta]] (2)
-10. [[Embedding multimodal]] (1)
+10. [[Cámara de eventos]] (2)
 
 ## 🤓 Curiosidades
 ![[Curiosidades.base]]
