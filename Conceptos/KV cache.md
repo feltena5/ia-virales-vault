@@ -26,7 +26,10 @@ flowchart LR
 ## Más a fondo
 - **Caché en FP4 + compresión en algunas capas (DeepSeek V4.1-Flash-1214, dic 2026).** Según MarkTechPost, guardar la caché en FP4 deja la caché global en **890 bytes por token**, frente a los 128 KiB/token del ejemplo de arriba (unas 147 veces menos, aunque son modelos distintos). VentureBeat añade que cada capa usa una ventana deslizante local de 128 tokens y que solo algunas capas (2, 8, 14 y 20) comprimen la KV. Combinar ventana local, pocas capas globales y pocos bits es lo que permite 1M de contexto. [MarkTechPost](https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/) · [VentureBeat](https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control)
 
+- **Los tokens visuales también llenan la caché (Ansight, dic 2026).** En un VLM, cada token visual que entra al LLM deja sus K y V en la caché durante toda la respuesta. Quedarse con el 5 % de los tokens visuales en LLaVA-NeXT-7B recorta la KV cache un 94 %: la memoria se ahorra antes del LLM, no cuantizando la caché. [arXiv](https://arxiv.org/abs/2612.29796)
+
 ## Apariciones
 - [[2026-12-14#🧠 Concepto del día]]: qué es, fórmula de tamaño por token y ejemplo con vídeo a 1 FPS
 - [[2026-12-14#🔥 El viral del día]]: MIRAGE saca las imágenes de la caché y crece ~21 MiB/min frente a ~570–650 MiB/min de sus rivales
 - [[2026-12-15#🔥 El viral del día]]: DeepSeek V4.1-Flash-1214 guarda la caché en FP4, 890 bytes por token
+- [[2026-12-22#⚡ Despliegue eficiente]]: Ansight recorta un 94 % la KV cache quitando tokens visuales

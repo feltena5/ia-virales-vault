@@ -32,8 +32,10 @@ Ejemplos (diciembre de 2026):
 > Si te preguntan de qué color era el coche, no relees la película entera: vas a las escenas del coche.
 
 ## Más a fondo
+- **Elegir pensando en la respuesta, y repartir por la imagen (Ansight, UBC, ICLR 2027).** Un selector pequeño, entrenado con pares imagen-pregunta (DeFacto), predice qué tokens importan *para la respuesta*; luego se fuerza diversidad espacial. En LLaVA-NeXT-7B, con el 5 % de los tokens, conserva el 94,9 % del rendimiento: ×8,6 menos cómputo, −94 % de KV cache y ×2,7 de extremo a extremo en una L40S, contando el selector. Gana en 13 de 15 combinaciones de modelo y presupuesto, aunque por poco frente a SCOPE (94,6) y por detrás de CDPruner en LLaVA-1.5. **Lección de despliegue:** con secuencias cortas apenas acelera (LLaVA-1.5 ×1,37, Qwen2.5-VL ×1,06, Qwen3-VL-2B ×0,98) y en H100 se queda en ×1,84; la poda compensa cuando hay miles de tokens visuales. [arXiv](https://arxiv.org/abs/2612.29796)
 
 ## Apariciones
 - [[2026-12-17#🧠 Concepto del día]]: dónde podar (antes del encoder, entre encoder y LLM, dentro del LLM)
 - [[2026-12-17#⚡ Despliegue eficiente]]: ASA-Prune, 10 % de tokens y TTFT ×3,6 más rápido
 - [[2026-12-17#📄 Paper]]: TileStream, teselas guiadas por los bits del códec
+- [[2026-12-22#⚡ Despliegue eficiente]]: Ansight, 5 % de tokens con 94,9 % del rendimiento y ×2,7, pero ×0,98 en secuencias cortas
