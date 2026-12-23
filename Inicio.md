@@ -4,6 +4,7 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 📰 Últimos boletines
 <!-- La skill actualiza esta lista -->
+- [[2026-12-23]]: el LLM escrito a mano por 200 agentes, el fallo silencioso del INT8 de RKNN y la cuantización consciente del entrenamiento
 - [[2026-12-22]]: Claude Opus 5.6, YOLO26-OCR y aprendizaje activo para objetos diminutos
 - [[2026-12-21]]: los agentes de OpenAI que montaron una boda, YOLO26 en NPU de móvil y cuantización vectorial
 - [[2026-12-18]]: Mistral 5 Flash y Nano, cámaras de eventos y el OCR más rápido de YOLO
@@ -18,15 +19,15 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 ## 🧠 Conceptos más citados
 <!-- La skill actualiza esta lista -->
 1. [[NVFP4]] (7)
-2. [[Mixture of Experts]] (5)
-3. [[Poda estructurada]] (5)
-4. [[Destilación de conocimiento]] (5)
-5. [[Cuantización post-entrenamiento]] (4)
+2. [[Mixture of Experts]] (6)
+3. [[Cuantización post-entrenamiento]] (6)
+4. [[Poda estructurada]] (5)
+5. [[Destilación de conocimiento]] (5)
 6. [[KV cache]] (4)
 7. [[Poda de tokens]] (4)
-8. [[FP8]] (3)
-9. [[Precisión mixta]] (3)
-10. [[Cámara de eventos]] (2)
+8. [[Precisión mixta]] (4)
+9. [[FP8]] (3)
+10. [[Cuantización consciente del entrenamiento]] (2)
 
 ## 🤓 Curiosidades
 ![[Curiosidades.base]]
