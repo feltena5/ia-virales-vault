@@ -13,10 +13,16 @@ from email.utils import parsedate_to_datetime
 
 UA = "ia-virales/0.1 (lector personal de novedades)"
 GITHUB_REPOS = [
+    # Agentes y herramientas de código
+    "anthropics/claude-code", "openai/codex", "google-gemini/gemini-cli",
+    "modelcontextprotocol/servers",
+    # Librerías de IA y de visión
+    "pytorch/pytorch", "huggingface/transformers", "ultralytics/ultralytics",
+    "facebookresearch/sam2", "Project-MONAI/MONAI",
+    # Despliegue
     "NVIDIA/TensorRT", "openvinotoolkit/openvino",
-    "ultralytics/ultralytics", "pytorch/pytorch", "huggingface/transformers",
-    "facebookresearch/sam2",
 ]
+ARXIV = ["cs.CV", "cs.LG", "cs.AI", "cs.RO", "eess.IV", "q-bio.QM"]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -105,8 +111,8 @@ def main():
     a = ap.parse_args()
     corte = datetime.now(timezone.utc) - timedelta(hours=a.horas)
 
-    tareas = [("arXiv cs.CV", lambda: arxiv("cs.CV")), ("arXiv cs.LG", lambda: arxiv("cs.LG")),
-              ("HF Daily Papers", hf_daily), ("Hacker News", hn)]
+    tareas = [(f"arXiv {c}", (lambda c=c: arxiv(c))) for c in ARXIV]
+    tareas += [("HF Daily Papers", hf_daily), ("Hacker News", hn)]
     tareas += [(f"GitHub {r}", (lambda r=r: github(r))) for r in GITHUB_REPOS]
 
     items, errores = [], []

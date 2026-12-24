@@ -1,13 +1,21 @@
 ---
 name: ia-virales
-description: Genera el boletín diario "IA Virales" (novedades de IA con foco en visión por computador y despliegue eficiente de redes neuronales) como nota de Obsidian en este vault, actualiza conceptos, curiosidades y fuentes, hace commit y push y avisa con una notificación de Windows. Úsala cuando se ejecute /ia-virales, la lance la tarea programada de la mañana o el usuario pida el boletín, un GIF explicativo o rehacer el boletín de hoy.
+description: Genera el boletín diario "IA Virales" (novedades variadas de IA: visión por computador, IA general, agentes y herramientas nuevas, salud, biomecánica y ciencia, y despliegue eficiente) como nota de Obsidian en este vault, actualiza conceptos, curiosidades y fuentes, hace commit y push y avisa con una notificación de Windows. Úsala cuando se ejecute /ia-virales, la lance la tarea programada de la mañana o el usuario pida el boletín, un GIF explicativo o rehacer el boletín de hoy.
 ---
 
 # IA Virales: boletín diario de IA
 
 ## 1. Objetivo y lector
 
-El lector es un ingeniero de **visión por computador** al que también le interesa mucho la **optimización de redes neuronales para un despliegue eficiente y robusto** (cuantización, pruning, distillation, TensorRT, ONNX, OpenVINO, edge, latencia, memoria). Quiere estar al día de la IA en general, con más peso en esos dos temas.
+El lector es un ingeniero de **visión por computador** que quiere estar al día de **la IA en general**, con un boletín **variado**. Sus intereses, todos con el mismo peso:
+- **Visión por computador** en sí: modelos, tareas y aplicaciones nuevas (detección, segmentación, 3D, vídeo, pose, tracking, VLM...), no solo cómo hacerlos más rápidos.
+- **IA general:** modelos nuevos, lanzamientos, demos virales, investigación, regulación y sociedad.
+- **Herramientas y formas de trabajar nuevas:** agentes, asistentes de código (Claude Code, Codex, Cursor...), *skills*, MCP, flujos de trabajo con IA, librerías y apps nuevas de cualquier área, no solo de visión.
+- **IA aplicada a salud, biomecánica y ciencia:** imagen médica, biomedicina, análisis del movimiento y biomecánica, deporte, rehabilitación, prótesis, biología, descubrimiento de fármacos, robótica.
+- **Optimización y despliegue** (cuantización, pruning, TensorRT, edge...): un interés más, **no el centro del boletín**.
+
+> [!warning] Error que no hay que repetir
+> En diciembre de 2026 el boletín se "enniché": el Concepto del día fue cuantización 4 días de 6, Herramientas y Pruébalo hoy fueron Ultralytics todos los días y casi no salieron agentes, herramientas nuevas, salud ni biomecánica. El usuario lo pidió explícitamente: **más variedad, menos optimización de redes**. Aplica siempre las reglas de variedad del apartado 3.3.
 
 El boletín se lee en **unos 10 minutos** (≈ 2.000–2.500 palabras), es ligero y con mucho formato, y cada día aprende algo nuevo. Con el tiempo, el vault se convierte en su base de conocimiento personal.
 
@@ -35,40 +43,50 @@ El boletín se lee en **unos 10 minutos** (≈ 2.000–2.500 palabras), es liger
 ### 3.1 Leer la memoria del vault
 Antes de buscar, carga lo que ya se sabe para no repetir y para subir de nivel:
 - `Conceptos/`: nombre y primera línea de cada nota. Son los conceptos ya explicados.
-- Los **7 últimos boletines**: solo los títulos de las noticias, para no repetir temas.
+- Los **7 últimos boletines**: los títulos de las noticias (`###`), para no repetir temas y para **contar qué temas y qué proyectos han salido en cada sección** (lo usan las reglas de variedad del apartado 3.3).
 - `Fuentes/` de los últimos **30 días**: el `enlace` de cada nota. Una URL ya citada no se vuelve a citar como noticia, salvo que haya novedades reales y se diga.
 - `Curiosidades/`: todas las `explicacion`, para no repetir datos curiosos.
 
 ### 3.2 Recoger: búsqueda abierta
 No hay lista cerrada de fuentes. Combina tres capas:
 
-**a) Búsqueda web abierta (la principal).** Haz **al menos 30 búsquedas** con WebSearch, repartidas entre los bloques siguientes y variando las consultas cada día (en inglés y en español). Prioriza lo de las **últimas 48–72 h**; en lo viral, como mucho 7 días.
+**a) Búsqueda web abierta (la principal).** Haz **al menos 30 búsquedas** con WebSearch, variando las consultas cada día (en inglés y en español). Las búsquedas se agrupan por temas (los grupos de búsqueda de la tabla son internos y no equivalen a las secciones del boletín). Reparto mínimo: **4 por grupo** en Visión, IA general, Agentes y herramientas y Salud, biomecánica y ciencia; **como mucho 4** en Despliegue eficiente. Prioriza lo de las **últimas 48–72 h**; en lo viral, como mucho 7 días.
 
-| Bloque | Ideas de consulta (rótalas y amplíalas) |
+| Grupo de búsqueda | Ideas de consulta (rótalas y amplíalas) |
 |---|---|
-| Visión por computador | object detection new model, YOLO release, segmentation SOTA, SAM, vision transformer, 3D vision, video understanding, VLM, OCR, pose estimation, tracking, anomaly detection industrial |
-| Despliegue eficiente | INT8/INT4/FP8 quantization, pruning, knowledge distillation, TensorRT release, ONNX Runtime, OpenVINO, edge AI benchmark, Jetson, NPU, model compression, latency, inference optimization |
-| IA general / viral | AI news today, viral AI demo, new LLM release, open-source model, AI agents, multimodal, AI regulation |
-| Herramientas | trending GitHub AI repo, new Python library computer vision, Hugging Face trending |
-| Papers | arXiv cs.CV / cs.LG new, CVPR/ICCV/ECCV/NeurIPS paper, Hugging Face daily papers |
+| Visión por computador | object detection new model, segmentation SOTA, SAM, vision transformer, 3D vision, gaussian splatting, video understanding, video generation, VLM, OCR, pose estimation, tracking, anomaly detection industrial, robotics perception, autonomous driving |
+| IA general / viral | AI news today, viral AI demo, new LLM release, open-source model, multimodal, AI regulation, AI and jobs, AI research breakthrough |
+| Agentes y herramientas | AI coding agent, Claude Code / Codex / Cursor new feature, agent skills, MCP server, agentic workflow, AI developer tools, new AI app launch, AI productivity workflow, trending GitHub AI repo, Hugging Face trending, new Python library |
+| Salud, biomecánica y ciencia | medical imaging AI, AI radiology/pathology, biomechanics deep learning, markerless motion capture, gait analysis AI, sports analytics computer vision, rehabilitation/prosthetics AI, AI drug discovery, protein/biology AI, AI for science, surgical robotics |
+| Despliegue eficiente | quantization, pruning, distillation, TensorRT, ONNX Runtime, OpenVINO, edge AI benchmark, Jetson, NPU, inference optimization |
+| Papers | arXiv cs.CV / cs.LG / cs.AI / eess.IV / q-bio new, CVPR/ICCV/ECCV/NeurIPS/MICCAI paper, Hugging Face daily papers, Nature/Science AI paper |
 | Curiosidades | AI milestone, surprising AI record, AI that beat humans at, unexpected emergent behavior, famous AI failure, AI discovery science, computer vision breakthrough moment |
 
 **b) Feeds directos (semillas, no límite).** Ejecuta desde la raíz del vault:
 `python -I .claude/skills/ia-virales/scripts/feeds.py --horas 72`
-Devuelve JSON con arXiv cs.CV y cs.LG, Hugging Face Daily Papers, Hacker News y releases de GitHub (TensorRT, ONNX Runtime, OpenVINO, Ultralytics, PyTorch, Transformers, SAM2). Los fallos que lleguen en `errores` van al pie del boletín.
+Devuelve JSON con arXiv (cs.CV, cs.LG, cs.AI, cs.RO, eess.IV y q-bio.QM), Hugging Face Daily Papers, Hacker News y releases de GitHub (herramientas de agentes y de código, librerías de IA y de despliegue). Los feeds son **semillas**: que una librería saque versión casi a diario (p. ej. Ultralytics) no la convierte en noticia. Los fallos que lleguen en `errores` van al pie del boletín.
 
 **c) Descubrimiento.** Si un resultado enlaza a una fuente nueva interesante, síguela. Cualquier dominio vale; no hay lista negra.
 
 **Reddit** (regla 2.3). Usa siempre el script, que aplica la regla (OAuth → RSS → no disponible, con 20 s entre peticiones) y nunca muestra secretos:
-`python -I .claude/skills/ia-virales/scripts/reddit.py --subs MachineLearning computervision LocalLLaMA StableDiffusion deeplearning artificial OpenAI singularity robotics nvidia learnmachinelearning MLQuestions datascience LanguageTechnology reinforcementlearning ArtificialInteligence ollama comfyui MachineLearningNews --consultas "<3–5 consultas de los bloques>"`
+`python -I .claude/skills/ia-virales/scripts/reddit.py --subs MachineLearning computervision LocalLLaMA StableDiffusion deeplearning artificial OpenAI singularity robotics nvidia learnmachinelearning MLQuestions datascience LanguageTechnology reinforcementlearning ArtificialInteligence ollama comfyui MachineLearningNews ClaudeAI ChatGPTCoding AI_Agents cursor mcp bioinformatics Biomechanics medicine --consultas "<3–5 consultas de los grupos de búsqueda>"`
 La lista de subreddits es un punto de partida y puedes ampliarla. Si devuelve `modo: no_disponible`, anótalo en el pie ("Reddit no disponible hoy") y sigue.
 
 ### 3.3 Seleccionar
 Puntúa cada candidato según:
-1. **Relevancia:** visión por computador y despliegue eficiente pesan el **doble**.
+1. **Relevancia:** todos los intereses del apartado 1 pesan **igual**. Ninguno tiene peso doble.
 2. **Novedad:** publicado en las últimas 72 h y no citado en los últimos 30 días.
 3. **Impacto o viralidad:** se comenta en varios sitios, tiene estrellas, upvotes, prensa.
 4. **Verificable:** hay al menos **2 fuentes independientes**. Si solo hay una, puede entrar, pero marcada `⚠️ fuente única`.
+
+**Reglas de variedad (imperativo; se comprueban contra los 7 últimos boletines):**
+- **Optimización y despliegue** (cuantización, pruning, *distillation*, poda de tokens, aceleración de inferencia, exportar a NPU...) solo vive en **⚡ Despliegue eficiente**. Fuera de esa sección, como mucho **una** noticia más en todo el boletín, y solo si es de verdad lo más importante del día en su sección. Una noticia de visión cuyo aporte principal es "lo mismo, pero más rápido" cuenta como optimización.
+- **🧠 Concepto del día:** no repitas la **familia** de temas de los 3 boletines anteriores (cuantización, poda, *tokens*, 3D, agentes, difusión, salud...). Los conceptos de optimización, como mucho **1 de cada 7 días**. Rota entre visión, IA general, agentes y herramientas, salud y biomecánica y fundamentos.
+- **🛠️ Herramientas y 🧪 Pruébalo hoy:** el mismo proyecto o empresa, como mucho **una vez cada 7 días** entre las dos secciones (esto incluye Ultralytics). Al menos 3 de cada 7 días, la herramienta tiene que ser de **agentes, asistentes de código, *skills*, MCP o formas de trabajar con IA**; el resto puede ser de visión, salud, ciencia o IA general. Pruébalo hoy no puede ser de optimización dos días seguidos.
+- **🌍 Radar IA general:** mezcla temas. Lleva al menos una noticia de **agentes o herramientas** cuando las haya, y ninguna de optimización ni de salud (esa tiene su sección).
+- **🧬 Salud, biomecánica y ciencia:** sección propia con **una noticia al día** (imagen médica, biomedicina, análisis del movimiento, deporte, rehabilitación, prótesis, biología, fármacos, IA para la ciencia...). Rota los subtemas: no repitas el mismo subtema dos días seguidos. Este tema sale **solo en su sección**, salvo que sea el viral del día; no lo repitas en otras secciones. Si un día no hay nada a la altura, la sección lleva una línea diciéndolo.
+- **🔥 El viral del día y 📄 Paper:** no pueden ser del mismo tema que el día anterior, y el Paper no puede ser de optimización dos días seguidos.
+- Antes de escribir, haz un **recuento rápido** de los temas que te han quedado. Si un tema ocupa más de un tercio de las noticias, cambia alguna.
 
 **Dato curioso (criterio propio, la regla de las 72 h no aplica):**
 - Es un **hito relevante o sorprendente de la IA**, de cualquier época: de 1950 o de la semana pasada, da igual.
@@ -183,6 +201,8 @@ interesante: false
 - [ ] Sección interesante
 ## 👁️ Visión por computador
 - [ ] Sección interesante
+## 🧬 Salud, biomecánica y ciencia
+- [ ] Sección interesante
 ## 🧠 Concepto del día
 - [ ] Sección interesante
 ## 🛠️ Herramientas
@@ -216,11 +236,12 @@ interesante: false
 | 🔥 El viral del día | 1 (la más desarrollada) | 180–220 |
 | 🌍 Radar IA general | 4–6, **una línea cada una** | 100–130 en total |
 | 👁️ Visión por computador | 2–3 | 120–150 cada una |
+| 🧬 Salud, biomecánica y ciencia | 1 | 120–150 |
 | 🧠 Concepto del día | 1 | 130–160 |
 | 🛠️ Herramientas | 1–2 | 60–80 cada una |
 | 🧪 Pruébalo hoy | 1 | 80–110, más el snippet |
 | 🧐 Mito vs realidad | 1 | 100–130 |
-| ⚡ Despliegue eficiente | 2 | 120–150 cada una |
+| ⚡ Despliegue eficiente | 1 | 120–150 |
 | 📄 Paper | 1, en 5 puntos | 150–180 |
 | 🔗 Para profundizar | 3–4, una línea cada uno | 60–80 en total |
 

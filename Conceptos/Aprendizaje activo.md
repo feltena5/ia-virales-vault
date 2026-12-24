@@ -32,7 +32,9 @@ Ejemplo (SALT, AAAI 2027): en VisDrone, con el 25 % de las imágenes elegidas po
 > Un estudiante que repasa solo los ejercicios que falla aprende más por hora que uno que hace el libro entero en orden.
 
 ## Más a fondo
+- **Con modelos fundacionales, la pregunta cambia (dic 2026).** Con SAM 3 la segmentación sin etiquetas ya es razonable, pero con 1-50 imágenes etiquetadas sigue mejorando: en 6 datasets de plantas, ajustar las cabezas gana en 13 de 28 combinaciones y fusionarlo con una SegFormer-B5 en 9. Con tan pocas etiquetas, elegir *cuáles* etiquetar pesa todavía más, y la incertidumbre del modelo fundacional es una buena candidata para puntuarlas.
 
 ## Apariciones
 - [[2026-12-22#🧠 Concepto del día]]: el bucle semilla → puntuar → etiquetar → reentrenar, incertidumbre frente a diversidad
 - [[2026-12-22#📄 Paper]]: SALT puntúa imágenes filtrando en frecuencia la *feature map* P3 y con el 25 % iguala o supera al dataset completo
+- [[2026-12-24#🧐 Mito vs realidad]]: con SAM 3, unas pocas etiquetas siguen ayudando; elegirlas bien importa

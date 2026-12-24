@@ -4,6 +4,7 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 
 ## 📰 Últimos boletines
 <!-- La skill actualiza esta lista -->
+- [[2026-12-24]]: METR pone a prueba la vigilancia de los agentes de Anthropic, Gemini 4 en medicina y el reward hacking
 - [[2026-12-23]]: el LLM escrito a mano por 200 agentes, el fallo silencioso del INT8 de RKNN y la cuantización consciente del entrenamiento
 - [[2026-12-22]]: Claude Opus 5.6, YOLO26-OCR y aprendizaje activo para objetos diminutos
 - [[2026-12-21]]: los agentes de OpenAI que montaron una boda, YOLO26 en NPU de móvil y cuantización vectorial
@@ -19,15 +20,15 @@ Boletín diario de novedades de IA, con foco en **visión por computador** y **d
 ## 🧠 Conceptos más citados
 <!-- La skill actualiza esta lista -->
 1. [[NVFP4]] (7)
-2. [[Mixture of Experts]] (6)
-3. [[Cuantización post-entrenamiento]] (6)
+2. [[Cuantización post-entrenamiento]] (7)
+3. [[Mixture of Experts]] (6)
 4. [[Poda estructurada]] (5)
 5. [[Destilación de conocimiento]] (5)
 6. [[KV cache]] (4)
 7. [[Poda de tokens]] (4)
 8. [[Precisión mixta]] (4)
 9. [[FP8]] (3)
-10. [[Cuantización consciente del entrenamiento]] (2)
+10. [[Aprendizaje activo]] (3)
 
 ## 🤓 Curiosidades
 ![[Curiosidades.base]]
